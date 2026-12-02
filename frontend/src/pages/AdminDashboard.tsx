@@ -1,7 +1,9 @@
 import { useState } from 'react'
 import { CreditCard, FileSpreadsheet, TrendingUp } from 'lucide-react'
 import { AppShell, type NavTab } from '../components/AppShell'
+import { AdminNominaTab } from '../components/AdminNominaTab'
 import { AdminPrestamosTab } from '../components/AdminPrestamosTab'
+import { AdminRendimientosTab } from '../components/AdminRendimientosTab'
 import type { LoginResponse } from '../types'
 
 type AdminTabId = 'prestamos' | 'nomina' | 'rendimientos'
@@ -41,16 +43,8 @@ export function AdminDashboard({ session, onLogout }: AdminDashboardProps) {
       onLogout={onLogout}
     >
       {activeTab === 'prestamos' && <AdminPrestamosTab />}
-      {activeTab === 'nomina' && (
-        <div className="bg-white border border-slate-200 shadow-sm rounded-md p-6 text-xs text-slate-600">
-          Módulo de Nómina y Layouts de Descuento (se habilita en la pasada 2).
-        </div>
-      )}
-      {activeTab === 'rendimientos' && (
-        <div className="bg-white border border-slate-200 shadow-sm rounded-md p-6 text-xs text-slate-600">
-          Módulo de Cierre Anual, Rendimientos y Dispersión SPEI (se habilita en la pasada 2).
-        </div>
-      )}
+      {activeTab === 'nomina' && <AdminNominaTab />}
+      {activeTab === 'rendimientos' && <AdminRendimientosTab />}
     </AppShell>
   )
 }
